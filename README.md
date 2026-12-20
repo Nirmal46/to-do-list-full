@@ -129,7 +129,3 @@ The frontend stores the short-lived JWT in `sessionStorage` and attaches it to A
 - Sign out and verify task endpoints reject unauthenticated requests.
 - Register a second account and verify it cannot see the first account's tasks.
 
-## Academic submission
-
-Capture genuine screenshots of the running application and selected source files after local testing. Add your public GitHub repository URL to the report only after pushing the finished project and confirming that the repository is publicly accessible. Do not commit `.env`, database credentials, JWT secrets, or `node_modules`.
-# to-do-list-full
