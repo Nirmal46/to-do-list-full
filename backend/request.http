@@ -1,0 +1,46 @@
+@host = http://localhost:5001
+@email = student@example.com
+@password = replace-with-your-password
+@token = paste-token-from-login-response
+@taskId = paste-task-id
+
+### Health check
+GET {{host}}/api/health
+
+### Sign up
+POST {{host}}/api/auth/signup
+Content-Type: application/json
+
+{"name":"Student User","email":"{{email}}","password":"{{password}}"}
+
+### Login
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{"email":"{{email}}","password":"{{password}}"}
+
+### Current user
+GET {{host}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### Create task
+POST {{host}}/api/tasks
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"title":"Prepare report","description":"Write the implementation section.","isCompleted":false,"dueDate":"2026-12-28"}
+
+### List tasks
+GET {{host}}/api/tasks
+Authorization: Bearer {{token}}
+
+### Update completion
+PATCH {{host}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{"isCompleted":true}
+
+### Delete task
+DELETE {{host}}/api/tasks/{{taskId}}
+Authorization: Bearer {{token}}
