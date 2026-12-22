@@ -1,131 +1,410 @@
 # TaskFlow — Full-Stack To-Do Manager
 
-TaskFlow is a responsive task management application built with React and Vite, an Express REST API, MongoDB Atlas, and JWT authentication. Users can create an account, sign in, and manage only their own tasks.
+**TaskFlow** is a full-stack task management application designed to help users organize their daily activities, manage priorities, and track their progress through a clean and responsive dashboard.
 
-## Features
+Built using React.js, Node.js, Express.js, and MongoDB, TaskFlow provides secure user authentication and personal task management. Each user can create an account and manage their own tasks independently.
 
-- JWT signup, login, session verification, and protected task endpoints.
-- Password hashing with bcrypt; passwords are never returned by the API.
-- Create, read, update, complete, filter, and delete tasks.
-- Server-side validation, ownership checks, rate limiting, Helmet security headers, and CORS allowlisting.
-- Responsive dashboard, task search and filters, loading placeholders, and non-blocking error/success notices.
-- MongoDB persistence with Mongoose schemas and timestamps.
+---
 
-## Project structure
+## ✨ Features
+
+### 🔐 User Authentication
+- User registration and login.
+- Secure password hashing using bcrypt.
+- JWT-based authentication.
+- Protected API routes.
+- Session verification.
+- User-specific data access.
+
+### 📋 Task Management
+- Create new tasks.
+- View all personal tasks.
+- Update existing tasks.
+- Delete tasks.
+- Mark tasks as completed or in progress.
+- Add task descriptions.
+- Set optional due dates.
+
+### 📊 Dashboard
+- Clean and responsive dashboard.
+- Total task counter.
+- In-progress task counter.
+- Completed task counter.
+- Task completion percentage.
+- Visual progress indicator.
+
+### 🔎 Search & Filtering
+- Search tasks by title and description.
+- Filter all tasks.
+- View in-progress tasks.
+- View completed tasks.
+- Clear filters to return to the complete task list.
+
+### 🛡️ Security & Data Protection
+- Password hashing with bcrypt.
+- JWT authentication middleware.
+- User ownership verification for task operations.
+- Server-side input validation.
+- API rate limiting.
+- Helmet security headers.
+- CORS origin restrictions.
+- MongoDB data persistence.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Vite | Frontend development and build tool |
+| JavaScript | Application logic |
+| CSS3 | Styling and responsive design |
+| Lucide React | Icons |
+| Node.js | Backend runtime |
+| Express.js | REST API |
+| MongoDB Atlas | Database |
+| Mongoose | MongoDB object modeling |
+| JWT | User authentication |
+| bcryptjs | Password hashing |
+| Helmet | HTTP security headers |
+| Git & GitHub | Version control |
+
+---
+
+## 📁 Project Structure
 
 ```text
-todo-list-api-main/
+to-do-list-full/
+│
 ├── backend/
-│   ├── middleware/       # JWT auth and error handling
-│   ├── models/           # User and Task schemas
-│   ├── routes/           # Authentication and task REST routes
+│   ├── middleware/
+│   │   ├── auth.js
+│   │   └── error.js
+│   │
+│   ├── models/
+│   │   ├── Task.js
+│   │   └── User.js
+│   │
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   │   └── taskRoutes.js
+│   │
 │   ├── db.js
+│   ├── request.http
 │   └── server.js
+│
 ├── frontend/
+│   ├── public/
+│   │
 │   ├── src/
-│   │   ├── components/   # Auth page and task dashboard
-│   │   ├── context/      # Authentication state
-│   │   ├── services/     # Fetch client and bearer token
+│   │   ├── components/
+│   │   │   ├── AuthPage.jsx
+│   │   │   └── Dashboard.jsx
+│   │   │
+│   │   ├── context/
+│   │   │   └── AuthContext.jsx
+│   │   │
+│   │   ├── services/
+│   │   │   └── api.js
+│   │   │
 │   │   ├── main.jsx
 │   │   └── style.css
+│   │
 │   ├── .env.example
+│   ├── index.html
 │   └── package.json
+│
 ├── .env.example
+├── package.json
+├── package-lock.json
 └── README.md
 ```
 
-## Requirements
+---
 
-- Node.js 20 or later
+## ⚙️ Installation & Setup
+
+### Prerequisites
+
+Make sure you have the following installed:
+
+- [Node.js](https://nodejs.org/)
 - npm
-- MongoDB Atlas cluster or local MongoDB instance
+- [MongoDB Atlas](https://www.mongodb.com/cloud/atlas) account or a local MongoDB instance
+- [Git](https://git-scm.com/)
 
-## Setup
+### 1. Clone the Repository
 
-1. Install backend dependencies from the project root:
+```bash
+git clone https://github.com/Nirmal46/to-do-list-full.git
+```
 
-   ```bash
-   npm install
-   ```
+### 2. Navigate to the Project
 
-2. Install frontend dependencies:
+```bash
+cd to-do-list-full
+```
 
-   ```bash
-   npm --prefix frontend install
-   ```
+### 3. Install Backend Dependencies
 
-3. Create the backend environment file:
+From the project root, run:
 
-   ```bash
-   cp .env.example .env
-   ```
+```bash
+npm install
+```
 
-   Set `MONGODB_URI` to your MongoDB connection string. Set `JWT_SECRET` to a unique random value of at least 32 characters. Never commit `.env` or share its contents. For example, generate a secret locally with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`.
+### 4. Install Frontend Dependencies
 
-4. Create the frontend environment file:
+```bash
+npm --prefix frontend install
+```
 
-   ```bash
-   cp frontend/.env.example frontend/.env
-   ```
+### 5. Configure Environment Variables
 
-   Set `VITE_API_URL` to the API base URL (default `http://localhost:5001/api`).
+Create a `.env` file in the project root using the provided example:
 
-5. Start both applications from the root:
+```bash
+cp .env.example .env
+```
 
-   ```bash
-   npm run dev
-   ```
+Configure the following variables:
 
-   Frontend: `http://localhost:5173`  
-   Backend: `http://localhost:5001`  
-   Health check: `http://localhost:5001/api/health`
+```env
+PORT=5001
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key_at_least_32_characters
+JWT_EXPIRES_IN=7d
+CLIENT_ORIGIN=http://localhost:5173
+```
 
-For separate processes, use `npm run dev:api` and `npm run dev:web`. To build the frontend, run `npm run build`.
+**Environment variable descriptions:**
 
-## Database initialization
+| Variable | Description |
+|---|---|
+| PORT | Backend server port |
+| MONGODB_URI | MongoDB connection string |
+| JWT_SECRET | Secret used to sign JWT tokens |
+| JWT_EXPIRES_IN | JWT expiration duration |
+| CLIENT_ORIGIN | Allowed frontend origin |
 
-Create a MongoDB Atlas cluster and database user, then allow the development machine's IP address in Atlas Network Access. Copy the connection string into `MONGODB_URI` and replace the placeholders. Mongoose creates the `users` and `tasks` collections when the first corresponding documents are inserted; no manual SQL-style schema initialization is required. Task documents include a required `user` reference, so each account's data is isolated by the API.
+Generate a strong JWT secret and never commit your actual `.env` file to GitHub.
 
-## API reference
+### 6. Configure Frontend Environment Variables
 
-All task routes require `Authorization: Bearer <JWT>`.
+Create a `.env` file inside the frontend directory:
+
+```bash
+cp frontend/.env.example frontend/.env
+```
+
+Configure:
+
+```env
+VITE_API_URL=http://localhost:5001/api
+```
+
+This specifies the backend API base URL used by the frontend.
+
+### 7. Run the Application
+
+From the project root:
+
+```bash
+npm run dev
+```
+
+This starts both the frontend and backend development servers.
+
+**Application URLs:**
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend | http://localhost:5001 |
+| API Health Check | http://localhost:5001/api/health |
+
+---
+
+## 🔌 API Documentation
+
+The backend provides RESTful API endpoints for authentication and task management.
+
+### Authentication Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/auth/signup` | Register and return JWT + user |
-| POST | `/api/auth/login` | Authenticate and return JWT + user |
-| GET | `/api/auth/me` | Verify token and return current user |
-| GET | `/api/tasks` | List current user's tasks; optional `?completed=true/false` |
-| POST | `/api/tasks` | Create a task |
-| GET | `/api/tasks/:id` | Get one owned task |
-| PATCH | `/api/tasks/:id` | Update title, description, due date, or completion |
-| DELETE | `/api/tasks/:id` | Delete one owned task |
-| GET | `/api/health` | API health check |
+| POST | `/api/auth/signup` | Register a new user |
+| POST | `/api/auth/login` | Authenticate an existing user |
+| GET | `/api/auth/me` | Retrieve the authenticated user |
 
-Example task payload:
+### Task Management Endpoints
+
+All task endpoints require a valid JWT Bearer token.
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/tasks` | Retrieve all personal tasks |
+| GET | `/api/tasks/:id` | Retrieve a specific task |
+| POST | `/api/tasks` | Create a new task |
+| PATCH | `/api/tasks/:id` | Update an existing task |
+| DELETE | `/api/tasks/:id` | Delete a task |
+
+### Additional Endpoint
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check API availability |
+
+### Authentication Header
+
+For protected task endpoints, include the JWT token:
+
+```http
+Authorization: Bearer YOUR_JWT_TOKEN
+```
+
+### Example: Create a Task
 
 ```json
 {
-  "title": "Prepare project report",
-  "description": "Write the implementation and results sections.",
+  "title": "Complete project report",
+  "description": "Finish the documentation and testing sections.",
   "isCompleted": false,
   "dueDate": "2026-12-28"
 }
 ```
 
-Successful create returns HTTP 201; successful reads/updates/deletes return HTTP 200. Invalid input returns HTTP 400, missing/invalid authentication returns HTTP 401, duplicate email returns HTTP 409, and missing resources return HTTP 404.
+### Task Filtering
 
-## Security notes
+The task API also supports filtering by completion status:
 
-The frontend stores the short-lived JWT in `sessionStorage` and attaches it to API requests as a Bearer token. This is more limited than persistent `localStorage`, but JavaScript-accessible storage remains exposed to successful XSS. For a hardened production deployment, move authentication to Secure, HttpOnly, SameSite cookies and add CSRF protections. Always serve production traffic over HTTPS, rotate any credential that has been exposed, and use a strong unique JWT secret.
+```http
+GET /api/tasks?completed=true
+```
 
-## Testing checklist
+```http
+GET /api/tasks?completed=false
+```
 
-- Register a new account and sign in.
-- Create a task with a title, description, and due date.
-- Refresh and confirm tasks are loaded from MongoDB.
-- Edit a task and toggle its completion state.
-- Delete a task and confirm it disappears only after the API succeeds.
-- Sign out and verify task endpoints reject unauthenticated requests.
-- Register a second account and verify it cannot see the first account's tasks.
+---
 
+## 🗄️ Database Structure
+
+TaskFlow uses MongoDB with Mongoose for database management.
+
+### User Model
+
+Stores registered user information.
+
+| Field | Description |
+|---|---|
+| name | User's name |
+| email | Unique email address |
+| password | Hashed password |
+| createdAt | Account creation timestamp |
+| updatedAt | Last update timestamp |
+
+### Task Model
+
+Stores individual user tasks.
+
+| Field | Description |
+|---|---|
+| user | Reference to the task owner |
+| title | Task title |
+| description | Task description |
+| isCompleted | Completion status |
+| dueDate | Optional task deadline |
+| createdAt | Task creation timestamp |
+| updatedAt | Last update timestamp |
+
+Each task is associated with a specific user through a MongoDB ObjectId reference. This ensures users can access and manage only their own tasks through the API.
+
+---
+
+## 🧪 Testing
+
+The backend includes a `backend/request.http` file containing sample HTTP requests for testing the API.
+
+The following functionality can be tested:
+
+- User registration.
+- User login and authentication.
+- Retrieving the current user.
+- Creating tasks.
+- Retrieving personal tasks.
+- Updating task information.
+- Updating task completion status.
+- Deleting tasks.
+- Verifying protected routes.
+- Checking user-specific task ownership.
+
+---
+
+## 🔒 Security Considerations
+
+TaskFlow implements several security measures:
+
+- Passwords are hashed using bcryptjs before database storage.
+- JWT tokens are used to authenticate users.
+- Authentication middleware protects task endpoints.
+- Task queries verify ownership before allowing access or modification.
+- Server-side validation prevents invalid task data.
+- Rate limiting helps reduce excessive API requests.
+- Helmet adds HTTP security headers.
+- CORS restricts requests from unauthorized browser origins.
+- Environment variables keep sensitive configuration outside source code.
+
+The frontend stores authentication tokens in `sessionStorage`, rather than persistent local storage.
+
+---
+
+## 🚀 Available Scripts
+
+Run these commands from the project root:
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Start frontend and backend together |
+| `npm run dev:api` | Start backend development server |
+| `npm run dev:web` | Start frontend development server |
+| `npm start` | Start backend server |
+| `npm run build` | Build the frontend for production |
+
+For frontend preview:
+
+```bash
+cd frontend
+npm run preview
+```
+
+---
+
+## 🎯 Project Objectives
+
+The main objectives of TaskFlow are:
+
+- Develop a full-stack task management application.
+- Implement secure user authentication.
+- Build RESTful APIs using Express.js.
+- Integrate MongoDB for persistent data storage.
+- Create an interactive and responsive React dashboard.
+- Implement user-specific task management.
+- Apply practical full-stack development and software engineering concepts.
+
+---
+
+## 👨‍💻 Author
+
+**Nirmal Basyal**
+
+GitHub: [@Nirmal46](https://github.com/Nirmal46)
+
+Project Repository: [TaskFlow – to-do-list-full](https://github.com/Nirmal46/to-do-list-full)
+
+---
+
+**TaskFlow — Your day, in flow.**
+
+*Built with React.js, Node.js, Express.js, and MongoDB.*
